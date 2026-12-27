@@ -16,6 +16,8 @@
   --display: Anton, Impact, sans-serif;
   --outline: Overpass, 'Arial Black', sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --photo-glow: 0.4; /* the red glow behind the photo: 0 is none, 1 is strong */
 }
 
 *,

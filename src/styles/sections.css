@@ -82,6 +82,10 @@
   height: auto;
 }
 
+.portrait-glow img {
+  opacity: var(--photo-glow);
+}
+
 .big-name {
   position: relative;
   z-index: 1;
