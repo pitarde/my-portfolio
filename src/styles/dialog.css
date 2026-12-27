@@ -201,6 +201,14 @@
   text-wrap: pretty;
 }
 
+@media (max-width: 640px) {
+  .viewer {
+    background: rgba(23, 12, 13, 0.66);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
 @media (max-width: 560px) {
   .story-row {
     grid-template-columns: minmax(0, 1fr);

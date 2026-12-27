@@ -24,41 +24,43 @@ const circles = [
 // Contact: rings of dots that turn slowly around a red disc.
 export default function Sunburst() {
   return (
-    <svg className="backdrop sunburst" viewBox="0 0 1000 1000" aria-hidden="true">
-      <defs>
-        <linearGradient id="sunburst-disc" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#C92A3C" />
-          <stop offset="1" stopColor="#8A1524" />
-        </linearGradient>
-      </defs>
-      <circle cx="500" cy="500" r="128" fill="url(#sunburst-disc)" />
-      {rings.map((ring) => (
-        <circle
-          key={ring.radius}
-          className={ring.backwards ? 'ring ring-backwards' : 'ring'}
-          cx="500"
-          cy="500"
-          r={ring.radius}
-          fill="none"
-          stroke={ring.color}
-          strokeOpacity={ring.opacity}
-          strokeWidth={ring.size}
-          strokeLinecap="round"
-          strokeDasharray={`0 ${ring.gap}`}
-          style={{ animationDuration: `${ring.seconds}s` }}
-        />
-      ))}
-      {circles.map(([x, y, r, color, seconds]) => (
-        <circle
-          key={`${x}-${y}`}
-          className="float"
-          cx={x}
-          cy={y}
-          r={r}
-          fill={color}
-          style={{ animationDuration: `${seconds}s`, animationDelay: `-${seconds / 3}s` }}
-        />
-      ))}
-    </svg>
+    <div className="backdrop sunburst-frame" aria-hidden="true">
+      <svg className="sunburst" viewBox="0 0 1000 1000">
+        <defs>
+          <linearGradient id="sunburst-disc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#C92A3C" />
+            <stop offset="1" stopColor="#8A1524" />
+          </linearGradient>
+        </defs>
+        <circle cx="500" cy="500" r="128" fill="url(#sunburst-disc)" />
+        {rings.map((ring) => (
+          <circle
+            key={ring.radius}
+            className={ring.backwards ? 'ring ring-backwards' : 'ring'}
+            cx="500"
+            cy="500"
+            r={ring.radius}
+            fill="none"
+            stroke={ring.color}
+            strokeOpacity={ring.opacity}
+            strokeWidth={ring.size}
+            strokeLinecap="round"
+            strokeDasharray={`0 ${ring.gap}`}
+            style={{ animationDuration: `${ring.seconds}s` }}
+          />
+        ))}
+        {circles.map(([x, y, r, color, seconds]) => (
+          <circle
+            key={`${x}-${y}`}
+            className="float"
+            cx={x}
+            cy={y}
+            r={r}
+            fill={color}
+            style={{ animationDuration: `${seconds}s`, animationDelay: `-${seconds / 3}s` }}
+          />
+        ))}
+      </svg>
+    </div>
   );
 }

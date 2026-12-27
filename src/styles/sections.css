@@ -487,8 +487,17 @@
 }
 
 /* ---------- Contact ---------- */
+/* The dots fade out before they reach the heading and the edge of the section. */
+.sunburst-frame {
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(transparent, #000 26%), linear-gradient(to right, transparent 40%, #000 62%);
+  mask-image: linear-gradient(transparent, #000 26%), linear-gradient(to right, transparent 40%, #000 62%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 .sunburst {
-  inset: auto;
+  position: absolute;
   top: 50%;
   right: max(-190px, calc(50cqi - 800px));
   width: 1000px;
@@ -564,6 +573,12 @@
 
   .sunburst {
     top: 70%;
+  }
+
+  /* The heading is above the card here, so the dots start below it. */
+  .sunburst-frame {
+    -webkit-mask-image: linear-gradient(transparent 34%, #000 56%);
+    mask-image: linear-gradient(transparent 34%, #000 56%);
   }
 }
 
@@ -643,5 +658,26 @@
 
   #certificates .wrap {
     padding-bottom: 84px;
+  }
+
+  .header-bar {
+    background: rgba(34, 20, 21, 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Short enough to fit under the menu, also on small phones. */
+  .contact-row {
+    gap: 24px;
+    padding-block: 28px 44px;
+  }
+
+  .contact-row h2 {
+    flex-basis: 100%;
+    font-size: clamp(52px, 16.4cqi, 72px);
+  }
+
+  .contact-card {
+    max-width: none;
   }
 }

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { backgroundsRest } from './restBackgrounds.js';
 
-const GAP = 11; // space between dots
-const ROWS = 34;
+const GAP = 12; // space between dots
+const ROWS = 30;
+const FRAME = 40; // milliseconds between pictures
 
 function drawWave(ctx, width, height, time) {
   ctx.clearRect(0, 0, width, height);
@@ -26,40 +28,44 @@ function drawWave(ctx, width, height, time) {
   ctx.globalAlpha = 1;
 }
 
-// Projects: a sheet of dots that flows. It rests when off screen or when the
-// visitor prefers reduced motion.
+// Projects: a sheet of dots that flows. It rests while the page is busy or the
+// section is off screen. On phones, and for less motion, it is a still picture.
 export default function ParticleWave() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 640px)');
     let width = 0;
     let height = 0;
     let frame = 0;
     let visible = true;
     let last = 0;
+    let time = 4; // only counts while the wave moves, so it never jumps after a rest
 
     const loop = (now) => {
       frame = requestAnimationFrame(loop);
-      if (now - last < 32) return; // about 30 pictures a second is enough
+      if (now - last < FRAME) return;
+      const passed = Math.min(now - last, FRAME * 2);
       last = now;
-      drawWave(ctx, width, height, now / 1000);
+      if (backgroundsRest()) return;
+      time += passed / 1000;
+      drawWave(ctx, width, height, time);
     };
     const update = () => {
       cancelAnimationFrame(frame);
-      if (visible && !calm.matches) frame = requestAnimationFrame(loop);
-      else drawWave(ctx, width, height, last ? last / 1000 : 4);
+      if (visible && !still.matches) frame = requestAnimationFrame(loop);
+      else if (visible) drawWave(ctx, width, height, time);
     };
     const resize = () => {
-      const density = Math.min(window.devicePixelRatio || 1, 2);
+      const density = Math.min(window.devicePixelRatio || 1, 1.5);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = width * density;
       canvas.height = height * density;
       ctx.setTransform(density, 0, 0, density, 0, 0);
-      drawWave(ctx, width, height, last ? last / 1000 : 4);
+      drawWave(ctx, width, height, time);
     };
 
     const sizeWatcher = new ResizeObserver(resize);
@@ -69,13 +75,13 @@ export default function ParticleWave() {
     });
     sizeWatcher.observe(canvas);
     viewWatcher.observe(canvas);
-    calm.addEventListener('change', update);
+    still.addEventListener('change', update);
 
     return () => {
       cancelAnimationFrame(frame);
       sizeWatcher.disconnect();
       viewWatcher.disconnect();
-      calm.removeEventListener('change', update);
+      still.removeEventListener('change', update);
     };
   }, []);
 
