@@ -250,6 +250,7 @@
 }
 
 .stack-card ul {
+  position: relative; /* the names below are placed from here */
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -271,12 +272,12 @@
   transform: translateY(-5px) scale(1.07);
 }
 
-/* The name of the logo under the pointer shows in the last line of the card. */
+/* The name of the logo under the pointer shows on the line below the logos. */
 .tech-name {
   position: absolute;
-  right: 26px;
-  bottom: 14px;
-  left: 26px;
+  top: calc(100% + 12px);
+  right: 0;
+  left: 0;
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
@@ -643,8 +644,7 @@
   }
 
   .tech-name {
-    bottom: 11px;
-    left: 20px;
+    top: calc(100% + 8px);
   }
 
   .bars-top-left {
